@@ -1,0 +1,10 @@
+Flask
+flask-cors
+mysql-connector-python
+# PROXY CONFIGURATION
+# Forward any request starting with /api/ to the Backend Load Balancer
+# Note: The trailing slashes (/) at the end are CRITICAL.
+
+ProxyPreserveHost On
+ProxyPass /api/ http://backendLB-1320442956.us-east-1.elb.amazonaws.com/
+ProxyPassReverse /api/ http://backendlb-1320442956.us-east-1.elb.amazonaws.com/
